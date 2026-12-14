@@ -1,22 +1,22 @@
 # What's this?
-A part of the game "SimCity BuildIt" for Android and iOS consists in the creation of small objects. These objects depend on each other, creating a kind of a tree. I found it was a good use case for a graph database and decided to import game data in Neo4j. You will find in this repository the script needed to import game data in the database, and below some queries to play with these data.
+Part of the game "SimCity BuildIt" for Android and iOS consists of creating small objects. These objects depend on each other, creating a kind of tree. I found this was a good use case for a graph database and decided to import game data into Neo4j. In this repository, you will find the script needed to import game data into the database, along with some queries below to explore the data.
 
 You can find the game here https://play.google.com/store/apps/details?id=com.ea.game.simcitymobile_row for Android or here https://itunes.apple.com/us/app/simcity-buildit/id913292932?mt=8 for iOS.
 
 # More details
-These objects mentioned above are in fact "ingredients". These ingredients are built in different "buildings". There are basic ingredients (ingredients without any dependency) which are all built in building "Factory" and a lot of other "advanced" ingredients that depend on basic ingredients or on other advanced ingredients.
+The objects mentioned above are in fact "ingredients". These ingredients are built in different "buildings". There are basic ingredients (ingredients without any dependencies), which are all built in the "Factory" building, and many other "advanced" ingredients that depend on basic ingredients or on other advanced ingredients.
 
-Examples below use ingredient "Fruit and berries". This ingredient is interesting because it depends on one basic ingredient and one advanced ingredient which it self depends on an other advanced ingredient. Moreover, it is also required for the creation of other more advanced ingredients.
+The examples below use the ingredient "Fruit and Berries". This ingredient is interesting because it depends on one basic ingredient and one advanced ingredient that itself depends on another advanced ingredient. Moreover, it is also required to create other, more advanced ingredients.
 
 Here are the direct dependencies of "Fruit and berries":
 * 2 Seeds (basic ingredient)
 * 1 Tree Saplings from "Gardening Supplies"
 
-Second degree dependencies, for "Tree Saplings":
+Second-degree dependencies, for "Tree Saplings":
 * 2 Seeds (basic ingredient)
 * 1 Shovel from "Hardware Store"
 
-Third degree dependencies, for "Shovel":
+Third-degree dependencies, for "Shovel":
 * 1 Metal (basic ingredient)
 * 1 Wood (basic ingredient)
 * 1 Plastic (basic ingredient)
@@ -76,7 +76,7 @@ WHERE NOT (i)-[:NEED]->()
 RETURN i.name as Ingredient, REDUCE(quantities = 1, x IN r | quantities * x.quantity) as Quantity;
 ```
 
-Finally sum all quantities per ingredient:
+Finally, sum all quantities per ingredient:
 ```
 MATCH (:Ingredient {name: "Fruit and Berries"})-[r:NEED*]->(i:Ingredient)
 WHERE NOT (i)-[:NEED]->()
@@ -84,7 +84,7 @@ RETURN i.name as Ingredient, SUM(REDUCE(quantities = 1, x IN r | quantities * x.
 ```
 
 ### Dependencies with buildings
-Now, buildings nodes can be used to show where ingredients are built.
+Now, building nodes can be used to show where ingredients are built.
 Retrieve all ingredients that require "Fruit and berries", with the required quantity:
 ```
 MATCH (b:Building)-[:BUILD]->(i:Ingredient)-[r:NEED]->(:Ingredient {name:"Fruit and Berries"})
@@ -129,7 +129,7 @@ mvn jetty:run
 
 ### VS Code
 
-Install the recommended Java Extension Pack, ensure Maven uses JDK 25+, and have Chrome installed.
+Install the recommended Java Extension Pack and Chrome, and ensure Maven uses JDK 25+.
 
 1. For the first run, choose **Terminal → Run Task → Initialize sample database (resets local data)**. Stop the application before running this task again: it resets the development database.
 2. In **Run and Debug**, select **Application (backend + frontend)** and press **F5**.
