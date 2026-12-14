@@ -8,6 +8,7 @@ SVG.Namespaces = {
 const INGREDIENT_SIZE = window.matchMedia('(max-width: 800px)').matches ? 32 : 64;
 
 let ingredients = [];
+let ingredient_controller;
 
 function get_ingredient_level(ingredient) {
 	if(!ingredient.dependencies) {
@@ -137,9 +138,13 @@ export const Ingredients = {
 		return ingredients;
 	},
 	Open: async function(ingredient_id) {
+		ingredient_controller?.abort();
+		const controller = new AbortController();
+		ingredient_controller = controller;
 		try {
-			const response = await fetch(`api/ingredient/${ingredient_id}/dependencies`);
+			const response = await fetch(`api/ingredient/${ingredient_id}/dependencies`, {signal: controller.signal});
 			const ingredient = await response.json();
+			controller.signal.throwIfAborted();
 
 			//update title
 			const ingredient_title = document.getElementById('ingredient_title');
@@ -184,11 +189,15 @@ export const Ingredients = {
 			document.getElementById('ingredient').style.display = 'block';
 		}
 		catch(error) {
+			if(controller.signal.aborted) {
+				return;
+			}
 			console.error(error);
 			alert('Unable to retrieve ingredient');
 		}
 	},
 	Close: function() {
+		ingredient_controller?.abort();
 		document.getElementById('ingredient').style.display = 'none';
 	}
 };
