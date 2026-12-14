@@ -125,6 +125,20 @@ Finally, use the following command to launch the server:
 mvn jetty:run
 ```
 
+## Development
+
+### VS Code
+
+Install the recommended Java Extension Pack, ensure Maven uses JDK 25+, and have Chrome installed.
+
+1. For the first run, choose **Terminal → Run Task → Initialize sample database (resets local data)**. Stop the application before running this task again: it resets the development database.
+2. In **Run and Debug**, select **Application (backend + frontend)** and press **F5**.
+3. Jetty starts at `http://localhost:8080`, the Java debugger attaches on port `5005`, and Chrome opens with frontend debugging enabled. Stopping either debug session stops both and shuts down Jetty.
+
+These tasks use `.local/neo4j` as `DB_PATH`, so your database stays outside Git and survives `mvn clean`. They reserve ports `8080`, `5005`, and `8099` (Jetty shutdown). No separate frontend server or npm install is needed. Restart the debug session after backend changes; refresh Chrome after frontend changes.
+
+### Tests
+
 Run backend regression tests with `mvn test`, or build the WAR and run those tests with `mvn clean package`.
 Frontend regression tests require Node.js 22 or later and run without npm dependencies:
 ```

@@ -1,0 +1,28 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Backend (attach to Jetty)",
+			"type": "java",
+			"request": "attach",
+			"hostName": "localhost",
+			"port": 5005,
+			"postDebugTask": "Stop application"
+		},
+		{
+			"name": "Frontend (Chrome)",
+			"type": "chrome",
+			"request": "launch",
+			"url": "http://localhost:8080",
+			"webRoot": "${workspaceFolder}/src/main/webapp"
+		}
+	],
+	"compounds": [
+		{
+			"name": "Application (backend + frontend)",
+			"configurations": ["Backend (attach to Jetty)", "Frontend (Chrome)"],
+			"preLaunchTask": "Start application",
+			"stopAll": true
+		}
+	]
+}

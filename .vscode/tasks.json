@@ -1,0 +1,44 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start application",
+			"type": "shell",
+			"command": "mvn",
+			"args": ["-Pdev", "compile", "jetty:run", "-Djetty.http.port=8080"],
+			"options": {
+				"cwd": "${workspaceFolder}",
+				"env": {
+					"DB_PATH": "${workspaceFolder}/.local/neo4j",
+					"MAVEN_OPTS": "${env:MAVEN_OPTS} -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=127.0.0.1:5005"
+				}
+			},
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "jetty",
+				"pattern": {"regexp": "^(.*):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "Scanning for projects",
+					"endsPattern": "Started (?:oejs\\.)?Server@"
+				}
+			},
+			"presentation": {"reveal": "always", "panel": "dedicated"}
+		},
+		{
+			"label": "Stop application",
+			"type": "shell",
+			"command": "mvn",
+			"args": ["-Pdev", "jetty:stop"],
+			"problemMatcher": []
+		},
+		{
+			"label": "Initialize sample database (resets local data)",
+			"type": "shell",
+			"command": "mvn",
+			"args": ["compile", "exec:java", "-Dexec.mainClass=name.matco.simcity.InitDatabase"],
+			"options": {"env": {"DB_PATH": "${workspaceFolder}/.local/neo4j"}},
+			"problemMatcher": []
+		}
+	]
+}
