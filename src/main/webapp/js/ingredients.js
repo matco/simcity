@@ -1,3 +1,5 @@
+import {fetchJson} from './tools/api.js';
+
 const SVG = {};
 SVG.Namespaces = {
 	SVG: 'http://www.w3.org/2000/svg',
@@ -34,7 +36,7 @@ function get_ingredient_basic_dependencies_number(ingredient) {
 	}
 	return ingredient.dependencies.reduce(function(value, dependency) {
 		let additional_value;
-		if(!dependency.dependencies || dependency.dependencies.isEmpty()) {
+		if(!dependency.dependencies || dependency.dependencies.length === 0) {
 			additional_value = 1;
 		}
 		else {
@@ -102,8 +104,7 @@ function get_quantity_text_size(quantity) {
 export const Ingredients = {
 	Init: async function() {
 		try {
-			const response = await fetch('/api/ingredient');
-			ingredients = await response.json();
+			ingredients = await fetchJson('ingredient');
 		}
 		catch(error) {
 			console.error(error);
@@ -142,8 +143,7 @@ export const Ingredients = {
 		const controller = new AbortController();
 		ingredient_controller = controller;
 		try {
-			const response = await fetch(`api/ingredient/${ingredient_id}/dependencies`, {signal: controller.signal});
-			const ingredient = await response.json();
+			const ingredient = await fetchJson(`ingredient/${ingredient_id}/dependencies`, controller.signal);
 			controller.signal.throwIfAborted();
 
 			//update title
@@ -163,7 +163,7 @@ export const Ingredients = {
 				link.style.visibility = 'hidden';
 			});
 
-			if(!ingredient.dependencies || ingredient.dependencies.isEmpty()) {
+			if(!ingredient.dependencies || ingredient.dependencies.length === 0) {
 				ingredient_basic.style.display = 'block';
 			}
 			else {
