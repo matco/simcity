@@ -107,7 +107,7 @@ RETURN b.name as Building, i.name as Ingredient, SUM(REDUCE(quantities = 1, x IN
 # Web application
 For those who just want to try the web application, here is what you need:
 * JDK 25 or later (set `JAVA_HOME` to this JDK)
-* Maven
+* Maven 3.9.0 or later
 
 First, edit the file "src/main/resources/config.properties" to set the path where the Neo4j database will be saved (this must be an empty folder). You can then initialize the database:
 ```
