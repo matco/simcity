@@ -19,7 +19,7 @@ import org.neo4j.graphdb.traversal.TraversalDescription;
 import org.neo4j.graphdb.traversal.Traverser;
 import org.neo4j.graphdb.traversal.Uniqueness;
 
-import name.matco.simcity.App;
+import name.matco.simcity.DatabaseService;
 import name.matco.simcity.model.Dependency;
 import name.matco.simcity.model.Ingredient;
 import name.matco.simcity.model.NodeCreationException;
@@ -53,7 +53,7 @@ public class IngredientResource extends NodeResource<Ingredient> {
 	@Produces(MediaType.APPLICATION_JSON)
 	public Ingredient getIngredientDependencies(@PathParam("id") final String id) throws NodeCreationException {
 
-		try(final Transaction tx = App.getDatabase().beginTx()) {
+		try(final Transaction tx = DatabaseService.getInstance().getDatabase().beginTx()) {
 			//retrieve and create ingredient
 			final Node node = tx.findNode(NodeLabel.Ingredient, "id", id);
 			if(node == null) {

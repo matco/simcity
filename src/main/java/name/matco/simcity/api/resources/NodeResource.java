@@ -14,7 +14,7 @@ import org.neo4j.graphdb.Node;
 import org.neo4j.graphdb.ResourceIterator;
 import org.neo4j.graphdb.Transaction;
 
-import name.matco.simcity.App;
+import name.matco.simcity.DatabaseService;
 import name.matco.simcity.model.NodeCreationException;
 import name.matco.simcity.model.NodeLabel;
 import name.matco.simcity.model.NodeService;
@@ -46,7 +46,7 @@ public abstract class NodeResource<T> {
 		LOGGER.info("Retrieving all {}", getNodeType().getId());
 		final List<T> nodes = new ArrayList<>();
 		try(
-			final Transaction tx = App.getDatabase().beginTx();
+			final Transaction tx = DatabaseService.getInstance().getDatabase().beginTx();
 			final ResourceIterator<Node> result = tx.findNodes(getNodeType())) {
 			while(result.hasNext()) {
 				nodes.add((T) NodeService.fromNode(result.next(), getNodeType().getLabelClass()));
@@ -60,7 +60,7 @@ public abstract class NodeResource<T> {
 		LOGGER.info("Retrieving {} {}", getNodeType().getId(), id);
 
 		try(
-			final Transaction tx = App.getDatabase().beginTx()) {
+			final Transaction tx = DatabaseService.getInstance().getDatabase().beginTx()) {
 			final Node node = tx.findNode(getNodeType(), "id", id);
 			if(node != null) {
 				return (T) NodeService.fromNode(node, getNodeType().getLabelClass());

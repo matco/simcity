@@ -14,7 +14,7 @@ import org.neo4j.graphdb.Result;
 import org.neo4j.graphdb.Transaction;
 import org.neo4j.kernel.impl.core.NodeEntity;
 
-import name.matco.simcity.App;
+import name.matco.simcity.DatabaseService;
 
 public class NodeService {
 
@@ -35,7 +35,7 @@ public class NodeService {
 	}
 
 	public static List<Map<String, Object>> executeQuery(final String query) {
-		final GraphDatabaseService database = App.getDatabase();
+		final GraphDatabaseService database = DatabaseService.getInstance().getDatabase();
 		final List<Map<String, Object>> results = new ArrayList<>();
 
 		LOGGER.info(query);

@@ -52,10 +52,16 @@ public class InitDatabase {
 
 	public static void main(String[] args) throws QueryExecutionException, IOException, URISyntaxException {
 		LOGGER.info("Starting initialization of database");
-		final GraphDatabaseService database = App.getDatabase();
-		importStream(database, "/neo4j/reset.txt", false);
-		importStream(database, "/neo4j/data.txt", true);
-		App.shutdownDatabase();
+		final DatabaseService databaseService = DatabaseService.getInstance();
+		databaseService.start();
+		try {
+			final GraphDatabaseService database = databaseService.getDatabase();
+			importStream(database, "/neo4j/reset.txt", false);
+			importStream(database, "/neo4j/data.txt", true);
+		}
+		finally {
+			databaseService.stop();
+		}
 		LOGGER.info("Database initialized successfully");
 	}
 }
