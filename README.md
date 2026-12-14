@@ -120,3 +120,7 @@ mvn jetty:run
 ```
 
 Run backend regression tests with `mvn test`, or build the WAR and run those tests with `mvn clean package`.
+Frontend regression tests require Node.js 22 or later and run without npm dependencies:
+```
+npm test
+```
