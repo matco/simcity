@@ -32,6 +32,15 @@ public final class DatabaseService {
 	}
 
 	private static DatabaseManagementService createManager() {
+		final Path path = databasePath(System.getenv("DB_PATH"));
+		LOGGER.info("Open database with path {}", path);
+		return new DatabaseManagementServiceBuilder(path).build();
+	}
+
+	static Path databasePath(final String environmentPath) {
+		if(environmentPath != null && !environmentPath.isBlank()) {
+			return Path.of(environmentPath);
+		}
 		final Properties properties = new Properties();
 		try(InputStream stream = DatabaseService.class.getResourceAsStream("/config.properties")) {
 			if(stream == null) {
@@ -46,8 +55,7 @@ public final class DatabaseService {
 		if(path == null || path.isBlank()) {
 			throw new IllegalStateException("Missing db.path configuration");
 		}
-		LOGGER.info("Open database with path {}", path);
-		return new DatabaseManagementServiceBuilder(Path.of(path)).build();
+		return Path.of(path);
 	}
 
 	public synchronized void start() {

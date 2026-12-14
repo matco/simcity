@@ -109,7 +109,13 @@ For those who just want to try the web application, here is what you need:
 * JDK 25 or later (set `JAVA_HOME` to this JDK)
 * Maven 3.9.0 or later
 
-First, edit the file "src/main/resources/config.properties" to set the path where the Neo4j database will be saved (this must be an empty folder). You can then initialize the database:
+First, set `DB_PATH` to the directory where the Neo4j database will be saved (use an empty directory for a new database):
+```sh
+export DB_PATH="/path/to/neo4j/database"
+```
+A non-blank `DB_PATH` overrides `db.path` in `src/main/resources/config.properties`. If it is unset or blank, the file value is used instead. No repository changes or rebuild are needed when setting the environment variable.
+
+You can then initialize the database:
 ```
 mvn compile exec:java -Dexec.mainClass="name.matco.simcity.InitDatabase"
 ```
@@ -128,3 +134,5 @@ npm test
 ## Deployment
 
 When deploying the WAR to an external servlet container, use Jakarta Servlet 6.1 and start its JVM with `--enable-native-access=ALL-UNNAMED` for Neo4j's native libraries. The Maven commands already configure this flag.
+
+When deploying the WAR, set `DB_PATH` in the servlet container's environment (for example, in its service or container configuration). The variable must be available to the Java process; a shell export only applies to processes started from that shell.
