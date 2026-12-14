@@ -54,7 +54,6 @@ window.addEventListener(
 		);
 
 		//try to restore selected node
-		const event = new UIEvent('hashchange', {bubbles: true, cancelable: true, detail: 1});
-		window.dispatchEvent(event);
+		Router.Restore();
 	}
 );
