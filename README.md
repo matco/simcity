@@ -106,7 +106,7 @@ RETURN b.name as Building, i.name as Ingredient, SUM(REDUCE(quantities = 1, x IN
 
 # Web application
 For those who just want to try the web application, here is what you need:
-* Java 17
+* Java 21 or later
 * Maven
 
 First, edit the file "src/main/resources/config.properties" to set the path where the Neo4j database will be saved (this must be an empty folder). You can then initialize the database:
@@ -118,3 +118,5 @@ Finally, use the following command to launch the server:
 ```
 mvn jetty:run
 ```
+
+Run backend regression tests with `mvn test`, or build the WAR and run those tests with `mvn clean package`.
