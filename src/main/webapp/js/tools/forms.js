@@ -4,6 +4,8 @@ Autocomplete: function(input, list, items_provider, item_drawer, selection_callb
 		let candidates; //current candidate items
 
 		function destroy_list() {
+			selection = undefined;
+			candidates = [];
 			list.empty();
 			list.style.display = 'none';
 			//stop listening keyboard
@@ -25,14 +27,14 @@ Autocomplete: function(input, list, items_provider, item_drawer, selection_callb
 		}
 
 		function manage_selection() {
+			const selected = selection;
 			destroy_list();
 			//replace selection with selected item in the list
-			if(selection) {
-				input.value = item_drawer(selection).dataset.value;
+			if(selected) {
+				input.value = item_drawer(selected).dataset.value;
 				if(selection_callback) {
-					selection_callback.call(undefined, selection, input.value);
+					selection_callback.call(undefined, selected, input.value);
 				}
-				selection = undefined;
 				return true;
 			}
 			return false;
@@ -60,8 +62,7 @@ Autocomplete: function(input, list, items_provider, item_drawer, selection_callb
 			}
 			//escape
 			if(event.key === 'Escape') {
-				selection = undefined;
-				list.style.display = 'none';
+				destroy_list();
 				return;
 			}
 			//down or up
