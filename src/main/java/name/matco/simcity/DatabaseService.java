@@ -55,7 +55,7 @@ public final class DatabaseService {
 		if(path == null || path.isBlank()) {
 			throw new IllegalStateException("Missing db.path configuration");
 		}
-		return Path.of(path);
+		return Path.of(path.replace("${java.io.tmpdir}", System.getProperty("java.io.tmpdir")));
 	}
 
 	public synchronized void start() {

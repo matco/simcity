@@ -3,7 +3,6 @@ package name.matco.simcity;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
-import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
 
@@ -14,12 +13,8 @@ class DatabaseConfigurationTest {
 	}
 
 	@Test
-	void unsetOrBlankEnvironmentPathUsesFileConfiguration() throws Exception {
-		final Properties properties = new Properties();
-		try(var stream = DatabaseConfigurationTest.class.getResourceAsStream("/config.properties")) {
-			properties.load(stream);
-		}
-		final Path expected = Path.of(properties.getProperty("db.path"));
+	void blankEnvironmentPathFallsBackToTemporaryDirectory() {
+		final Path expected = Path.of(System.getProperty("java.io.tmpdir"), "simcity", "neo4j");
 		assertEquals(expected, DatabaseService.databasePath(null));
 		assertEquals(expected, DatabaseService.databasePath(""));
 		assertEquals(expected, DatabaseService.databasePath("  "));

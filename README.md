@@ -109,11 +109,11 @@ For those who just want to try the web application, here is what you need:
 * JDK 25 or later (set `JAVA_HOME` to this JDK)
 * Maven 3.9.0 or later
 
-First, set `DB_PATH` to the directory where the Neo4j database will be saved (use an empty directory for a new database):
+By default, the Neo4j database is saved in `simcity/neo4j` under the system temporary directory (`db.path` in `src/main/resources/config.properties`, where `${java.io.tmpdir}` is replaced by that directory). The operating system may delete it at any time. To keep the database elsewhere, set `DB_PATH` to another directory (use an empty directory for a new database):
 ```sh
 export DB_PATH="/path/to/neo4j/database"
 ```
-A non-blank `DB_PATH` overrides `db.path` in `src/main/resources/config.properties`. If it is unset or blank, the file value is used instead. No repository changes or rebuild are needed when setting the environment variable.
+A non-blank `DB_PATH` overrides `db.path` in `src/main/resources/config.properties`. If it is unset or blank, the file value is used instead.
 
 You can then initialize the database:
 ```
