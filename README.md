@@ -115,14 +115,15 @@ export DB_PATH="/path/to/neo4j/database"
 ```
 A non-blank `DB_PATH` overrides `db.path` in `src/main/resources/config.properties`. If it is unset or blank, the file value is used instead.
 
-You can then initialize the database:
-```
-mvn compile exec:java -Dexec.mainClass="name.matco.simcity.InitDatabase"
-```
-
-Finally, use the following command to launch the server:
+Use the following command to launch the server:
 ```
 mvn jetty:run
+```
+At startup, an empty database is initialized automatically with the game data.
+
+To reset an existing database to the game data, stop the server and run:
+```
+mvn compile exec:java -Dexec.mainClass="name.matco.simcity.InitDatabase"
 ```
 
 ## Development
@@ -131,9 +132,9 @@ mvn jetty:run
 
 Install the recommended Java Extension Pack and Chrome, and ensure Maven uses JDK 25+.
 
-1. For the first run, choose **Terminal → Run Task → Initialize sample database (resets local data)**. Stop the application before running this task again: it resets the development database.
-2. In **Run and Debug**, select **Application (backend + frontend)** and press **F5**.
-3. Jetty starts at `http://localhost:8080`, the Java debugger attaches on port `5005`, and Chrome opens with frontend debugging enabled. Stopping either debug session stops both and shuts down Jetty.
+1. In **Run and Debug**, select **Application (backend + frontend)** and press **F5**. On the first run, the empty development database is initialized automatically.
+2. Jetty starts at `http://localhost:8080`, the Java debugger attaches on port `5005`, and Chrome opens with frontend debugging enabled. Stopping either debug session stops both and shuts down Jetty.
+3. To reset the development database, stop the application and choose **Terminal → Run Task → Initialize sample database (resets local data)**.
 
 These tasks use `.local/neo4j` as `DB_PATH`, so your database stays outside Git and survives `mvn clean`. They reserve ports `8080`, `5005`, and `8099` (Jetty shutdown). No separate frontend server or npm install is needed. Restart the debug session after backend changes; refresh Chrome after frontend changes.
 

@@ -8,7 +8,9 @@ import jakarta.servlet.annotation.WebListener;
 public class DatabaseContextListener implements ServletContextListener {
 	@Override
 	public void contextInitialized(final ServletContextEvent event) {
-		DatabaseService.getInstance().start();
+		final DatabaseService databaseService = DatabaseService.getInstance();
+		databaseService.start();
+		InitDatabase.initializeIfEmpty(databaseService.getDatabase());
 	}
 
 	@Override
